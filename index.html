@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的英语学习工具</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+}
+.card {
+  background: #243247;
+  padding: 30px 20px;
+  border-radius: 20px;
+  max-width: 420px;
+  margin: 50px auto;
+}
+h1 { color: #65d6ad; }
+.english { font-size: 24px; margin: 30px 0; }
+.chinese { color: #f5ca75; font-size: 20px; }
+button {
+  background: #65d6ad;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 10px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>我的英语学习工具</h1>
+<p>每天进步一点点！</p>
+<div class="english" id="english">What I appreciate most is its authenticity.</div>
+<div class="chinese" id="chinese" style="display:none">
+我最欣赏的是它的真实性。
+</div>
+<button onclick="showMeaning()">查看中文</button>
+<button onclick="nextSentence()">下一句</button>
+</div>
+<script>
+const sentences = [
+["What I appreciate most is its authenticity.",
+"我最欣赏的是它的真实性。"],
+["It is the artist's genuine emotions that make her stand out.",
+"正是这位艺术家真挚的情感让她脱颖而出。"],
+["I enjoy listening to underground music.",
+"我喜欢听地下音乐。"],
+["Genuine emotions resonate with me.",
+"真挚的情感能引起我的共鸣。"]
+];
+let index = 0;
+
+function showMeaning() {
+  document.getElementById("chinese").style.display = "block";
+}
+
+function nextSentence() {
+  index = (index + 1) % sentences.length;
+  document.getElementById("english").innerText = sentences[index][0];
+  document.getElementById("chinese").innerText = sentences[index][1];
+  document.getElementById("chinese").style.display = "none";
+}
+</script>
+</body>
+</html>
